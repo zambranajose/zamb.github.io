@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa Especial 💚</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ffe4e1, #fff0f5);
+      font-family: "Arial", sans-serif;
+    }
+
+    .card {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    #yesBtn, #giftYes {
+      background: #28a745;
+      color: white;
+    }
+
+    #yesBtn:hover, #giftYes:hover {
+      background: #1e7e34;
+    }
+
+    #noBtn, #giftNo {
+      background: #dc3545;
+      color: white;
+      position: relative;
+    }
+
+    #noBtn:hover, #giftNo:hover {
+      background: #a71d2a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="mainCard">
+    <h1>¿Quieres ir a comer sushi conmigo? 🍣</h1>
+    <button id="yesBtn">Sí 💚</button>
+    <button id="noBtn">No ❌</button>
+  </div>
+
+  <script>
+    const mainCard = document.getElementById("mainCard");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    let yesSize = 1;
+
+    // Al presionar "No", el botón "Sí" va creciendo
+    noBtn.addEventListener("click", () => {
+      yesSize += 0.3;
+      yesBtn.style.transform = `scale(${yesSize})`;
+    });
+
+    // Al presionar "Sí" → pasa a la segunda tarjeta
+    yesBtn.addEventListener("click", () => {
+      mainCard.innerHTML = `
+        <h2>🌹✨ Te compré un regalo...<br>
+        Unas flores que son naturales pero nunca se marchitan 🌸💐<br>
+        ¿Lo querés ver? 😏</h2>
+        <button id="giftYes">Sí 💝</button>
+        <button id="giftNo">No 🙅‍♀️</button>
+      `;
+
+      const giftYes = document.getElementById("giftYes");
+      const giftNo = document.getElementById("giftNo");
+
+      // Cuando aprieta "No" → el botón se escapa
+      giftNo.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        giftNo.style.position = "absolute";
+        giftNo.style.left = `${x}px`;
+        giftNo.style.top = `${y}px`;
+      });
+
+      // Cuando aprieta "Sí" → mensaje final
+      giftYes.addEventListener("click", () => {
+        document.body.innerHTML = `
+          <div class="card">
+            <h2>💚🥳 ¡ se que nuestra relacion esta en decadencia y que te descuide un poco pero igual Te quiero mucho
+                 y eres la segunda mujer mas importante de mi vida , katy no se compara con la maravillosa mujer que tengo , tu eres esa maravillosa mujer !<br>
+            Sabía que aceptarías 💕<br>
+            ¿Cuándo salimos?<br><br>
+            Y sé que no te gusta el sushi...<br>
+            así que te invito  un 🐔 con 🥤 Coca-Cola jajajajajajaja 😍🍗
+            ya deja la diete che quita lo divertido a la vida , ademas kati esta mas gorda se le sale el relleno jajajajajajajaja y yo 
+            tirando factos xd muaaa te quiero mi bulimica......mio que largo se hizo el texto Gggg </h2>
+          </div>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
